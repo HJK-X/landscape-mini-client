@@ -1,0 +1,12 @@
+{
+  "type": "change-packages-result",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "operation-id": 1,
+  "must-install": [
+    123
+  ],
+  "must-remove": [],
+  "result-code": 0,
+  "result-text": "Completed successfully"
+}

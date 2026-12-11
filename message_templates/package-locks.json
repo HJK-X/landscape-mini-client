@@ -1,0 +1,15 @@
+{
+  "type": "package-locks",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "created": [
+    {
+      "$tuple": [
+        "hello",
+        "1.0-1",
+        "Example lock"
+      ]
+    }
+  ],
+  "deleted": []
+}

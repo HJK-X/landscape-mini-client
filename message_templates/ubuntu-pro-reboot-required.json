@@ -1,0 +1,6 @@
+{
+  "type": "ubuntu-pro-reboot-required",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "ubuntu-pro-reboot-required": "{\"reboot_required\": true}"
+}

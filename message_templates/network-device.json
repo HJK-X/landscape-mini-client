@@ -1,0 +1,22 @@
+{
+  "type": "network-device",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "devices": [
+    {
+      "interface": "eth0",
+      "ip_address": "192.0.2.10",
+      "mac_address": "02:00:00:00:00:01",
+      "broadcast_address": "192.0.2.255",
+      "netmask": "255.255.255.0",
+      "flags": 4163
+    }
+  ],
+  "device-speeds": [
+    {
+      "interface": "eth0",
+      "speed": 1000,
+      "duplex": true
+    }
+  ]
+}

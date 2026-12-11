@@ -1,0 +1,17 @@
+{
+  "type": "ceph-usage",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "ring-id": "01234567-89ab-cdef-0123-456789abcdef",
+  "data-points": [
+    {
+      "$tuple": [
+        1739918100,
+        1073741824,
+        536870912,
+        536870912
+      ]
+    }
+  ],
+  "ceph-usages": []
+}

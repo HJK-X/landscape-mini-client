@@ -1,0 +1,12 @@
+{
+  "type": "computer-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "hostname": "mini-client",
+  "total-memory": 4096,
+  "total-swap": 1024,
+  "annotations": {
+    "environment": "test"
+  },
+  "machine-id": "0123456789abcdef0123456789abcdef"
+}

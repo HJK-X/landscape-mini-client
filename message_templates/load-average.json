@@ -1,0 +1,13 @@
+{
+  "type": "load-average",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "load-averages": [
+    {
+      "$tuple": [
+        1739918100,
+        0.25
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "cloud-init",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "cloud-init": "{\"status\": \"done\"}"
+}

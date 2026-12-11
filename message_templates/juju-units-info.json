@@ -1,0 +1,15 @@
+{
+  "type": "juju-units-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "juju-info-list": [
+    {
+      "environment-uuid": "01234567-89ab-cdef-0123-456789abcdef",
+      "api-addresses": [
+        "10.0.0.1:17070"
+      ],
+      "unit-name": "ubuntu/0",
+      "private-address": "10.0.0.2"
+    }
+  ]
+}

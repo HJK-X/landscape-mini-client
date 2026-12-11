@@ -1,0 +1,34 @@
+{
+  "type": "users",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "create-users": [
+    {
+      "uid": 1001,
+      "username": "example",
+      "name": "Example User",
+      "enabled": true,
+      "location": null,
+      "home-phone": null,
+      "work-phone": null,
+      "primary-gid": 1001,
+      "primary-groupname": "example"
+    }
+  ],
+  "update-users": [],
+  "delete-users": [],
+  "create-groups": [
+    {
+      "gid": 1001,
+      "name": "example"
+    }
+  ],
+  "update-groups": [],
+  "delete-groups": [],
+  "create-group-members": {
+    "example": [
+      "example"
+    ]
+  },
+  "delete-group-members": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "register",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "registration_password": null,
+  "computer_title": "mini-client",
+  "hostname": "mini-client",
+  "account_name": "standalone",
+  "tags": "test",
+  "vm-info": "kvm",
+  "container-info": "lxc",
+  "access_group": "default"
+}

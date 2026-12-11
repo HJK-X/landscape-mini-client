@@ -24,3 +24,14 @@ Most calls default to HTTPS. If it hangs because of this, try with `--protocol=h
 Send a JSON-file as a message (after registration is accepted):
 
     python -m src.landscape_mini_client send_message --message=./my-message.json
+
+The file can contain one message object or a complete payload with a `messages`
+list. The `message_templates` directory contains an example for every
+client-to-server message type supported by Landscape's message schemas:
+
+    python -m src.landscape_mini_client send_message \
+        --message=./message_templates/network-activity.json
+
+Edit the example values and timestamp before sending. Landscape requires tuples
+for some fields, but JSON only has arrays. Use `{"$tuple": [value1, value2]}`
+for those fields, as shown in the templates. Ordinary JSON arrays remain lists.

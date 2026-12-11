@@ -1,0 +1,18 @@
+{
+  "type": "mount-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "mount-info": [
+    {
+      "$tuple": [
+        1739918100.0,
+        {
+          "mount-point": "/",
+          "device": "/dev/sda1",
+          "filesystem": "ext4",
+          "total-space": 104857600
+        }
+      ]
+    }
+  ]
+}

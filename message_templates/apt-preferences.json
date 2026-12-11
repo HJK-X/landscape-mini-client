@@ -1,0 +1,8 @@
+{
+  "type": "apt-preferences",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "data": {
+    "Package: hello": "Pin: version 1.0-1\nPin-Priority: 1001"
+  }
+}

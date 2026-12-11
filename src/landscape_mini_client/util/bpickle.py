@@ -1,9 +1,15 @@
 """Simple pickler based on landscape.lib.bpickle."""
 
-from typing import List, Mapping, Tuple, Union
+from typing import Any, Tuple
 
 
-def dumps(payload: Union[dict, list, tuple, str, int]) -> bytes:
+def dumps(payload: Any) -> bytes:
+    if payload is None:
+        return b"n"
+
+    if isinstance(payload, bool):
+        return f"b{int(payload)}".encode()
+
     if isinstance(payload, dict):
         return _dumps_dict(payload)
 
@@ -14,53 +20,41 @@ def dumps(payload: Union[dict, list, tuple, str, int]) -> bytes:
         return _dumps_tuple(payload)
 
     if isinstance(payload, str):
-        return f"u{len(payload)}:{payload}".encode()
+        encoded = payload.encode("utf-8")
+        return f"u{len(encoded)}:".encode() + encoded
 
     if isinstance(payload, bytes):
-        return f"b{len(payload)}:".encode() + payload
+        return f"s{len(payload)}:".encode() + payload
 
     if isinstance(payload, int):
         return f"i{payload};".encode()
 
+    if isinstance(payload, float):
+        return f"f{payload!r};".encode()
 
-def _dumps_dict(payload: Mapping[str, Union[dict, list, tuple, str, int]]) -> bytes:
+    raise ValueError(f"Unsupported type: {type(payload).__name__}")
+
+
+def _dumps_dict(payload: dict) -> bytes:
     pickled = [b"d"]
 
-    for k, v in payload.items():
-        pickled.append(f"u{len(k)}:{k}".encode())
-        pickled.append(dumps(v))
+    for key, value in payload.items():
+        pickled.append(dumps(key))
+        pickled.append(dumps(value))
 
     pickled.append(b";")
-    pickled = b"".join(pickled)
-
-    return pickled
+    return b"".join(pickled)
 
 
-def _dumps_list(payload: List[Union[dict, list, tuple, str, int]]) -> bytes:
-    pickled = [b"l"]
-
-    for v in payload:
-        pickled.append(dumps(v))
-
-    pickled.append(b";")
-    pickled = b"".join(pickled)
-
-    return pickled
+def _dumps_list(payload: list) -> bytes:
+    return b"l" + b"".join(dumps(value) for value in payload) + b";"
 
 
-def _dumps_tuple(payload: List[Union[dict, list, tuple, str, int]]) -> bytes:
-    pickled = [b"t"]
-
-    for v in payload:
-        pickled.append(dumps(v))
-
-    pickled.append(b";")
-    pickled = b"".join(pickled)
-
-    return pickled
+def _dumps_tuple(payload: tuple) -> bytes:
+    return b"t" + b"".join(dumps(value) for value in payload) + b";"
 
 
-def loads(payload: bytes) -> Tuple[Union[dict, list, tuple, str, int], int]:
+def loads(payload: bytes) -> Tuple[Any, int]:
     typecode = chr(payload[0])
 
     if typecode == "d":
@@ -69,10 +63,13 @@ def loads(payload: bytes) -> Tuple[Union[dict, list, tuple, str, int], int]:
     if typecode == "l":
         return loads_list(payload)
 
+    if typecode == "t":
+        return loads_tuple(payload)
+
     if typecode == "u":
         length, rest = payload[1:].split(b":", maxsplit=1)
         length = int(length)
-        string = rest[:length].decode()
+        string = rest[:length].decode("utf-8")
         return string, length + len(f"u{length}:")
 
     if typecode == "s":
@@ -82,14 +79,22 @@ def loads(payload: bytes) -> Tuple[Union[dict, list, tuple, str, int], int]:
         return bytestring, length + len(f"s{length}:")
 
     if typecode == "b":
-        length = payload.find(b";", 1)
-        number = int(payload[1:length])
-        return bool(number), len(f"b{number}")
+        return bool(int(payload[1:2])), 2
 
     if typecode == "i":
         length = payload.find(b";", 1)
         number = int(payload[1:length])
-        return number, len(f"i{number};")
+        return number, length + 1
+
+    if typecode == "f":
+        length = payload.find(b";", 1)
+        number = float(payload[1:length])
+        return number, length + 1
+
+    if typecode == "n":
+        return None, 1
+
+    raise ValueError(f"Unknown type character: {typecode}")
 
 
 def loads_dict(payload: bytes) -> Tuple[dict, int]:
@@ -114,7 +119,18 @@ def loads_list(payload: bytes) -> Tuple[list, int]:
     while chr(payload[index]) != ";":
         value, inc = loads(payload[index:])
         index += inc
-
         result.append(value)
 
     return result, index + 1
+
+
+def loads_tuple(payload: bytes) -> Tuple[tuple, int]:
+    index = 1
+    result = []
+
+    while chr(payload[index]) != ";":
+        value, inc = loads(payload[index:])
+        index += inc
+        result.append(value)
+
+    return tuple(result), index + 1

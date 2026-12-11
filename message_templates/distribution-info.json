@@ -1,0 +1,9 @@
+{
+  "type": "distribution-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "distributor-id": "Ubuntu",
+  "description": "Ubuntu 24.04.2 LTS",
+  "release": "24.04",
+  "code-name": "noble"
+}

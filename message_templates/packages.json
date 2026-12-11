@@ -1,0 +1,33 @@
+{
+  "type": "packages",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "installed": [
+    123,
+    {
+      "$tuple": [
+        200,
+        210
+      ]
+    }
+  ],
+  "available": [
+    123
+  ],
+  "available-upgrades": [],
+  "locked": [],
+  "autoremovable": [],
+  "not-autoremovable": [
+    123
+  ],
+  "security": [],
+  "not-installed": [],
+  "not-available": [],
+  "not-available-upgrades": [],
+  "not-locked": [
+    123
+  ],
+  "not-security": [
+    123
+  ]
+}

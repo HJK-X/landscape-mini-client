@@ -1,0 +1,9 @@
+{
+  "type": "fde-recovery-key",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "operation-id": 1,
+  "recovery-key": "01234-56789-01234-56789",
+  "result-text": "Recovery key stored",
+  "successful": true
+}

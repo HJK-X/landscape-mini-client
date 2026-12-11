@@ -1,0 +1,11 @@
+{
+  "type": "swift-device-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "swift-device-info": [
+    {
+      "device": "sdb",
+      "mounted": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "mount-activity",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "activities": [
+    {
+      "$tuple": [
+        1739918100.0,
+        "/mnt/example",
+        true
+      ]
+    }
+  ]
+}
