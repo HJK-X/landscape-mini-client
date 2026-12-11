@@ -9,6 +9,7 @@ from craft_cli import (
     emit,
 )
 
+from .commands.generate_message import GenerateMessageCommand
 from .commands.ping import PingCommand
 from .commands.pingspam import PingspamCommand
 from .commands.register import RegisterCommand
@@ -23,7 +24,10 @@ def main():
 
     command_groups = [
         CommandGroup("Register", [RegisterCommand]),
-        CommandGroup("Exchange", [PingCommand, SendMessageCommand, PingspamCommand]),
+        CommandGroup(
+            "Exchange",
+            [PingCommand, SendMessageCommand, PingspamCommand, GenerateMessageCommand],
+        ),
         CommandGroup("Storage", [ClearStorageCommand]),
     ]
 

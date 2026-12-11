@@ -35,3 +35,14 @@ client-to-server message type supported by Landscape's message schemas:
 Edit the example values and timestamp before sending. Landscape requires tuples
 for some fields, but JSON only has arrays. Use `{"$tuple": [value1, value2]}`
 for those fields, as shown in the templates. Ordinary JSON arrays remain lists.
+
+Generate a random message that looks like real client data, instead of editing
+a template by hand:
+
+    python -m src.landscape_mini_client generate_message \
+        --type=packages --count=500 --output=./packages-500.json
+    python -m src.landscape_mini_client send_message --message=./packages-500.json
+
+`--count` controls the number of items or data points where the message type
+has a natural cardinality, `--seed` makes the output reproducible. Run
+`generate_message --help` for the list of supported types.
