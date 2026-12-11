@@ -1,0 +1,6 @@
+{
+  "type": "hardware-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "data": "<hardware><processor>Example CPU</processor></hardware>"
+}

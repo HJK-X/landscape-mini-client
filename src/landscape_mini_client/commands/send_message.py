@@ -1,11 +1,27 @@
 import argparse
 import json
 import textwrap
+from typing import Any
 
 from craft_cli import BaseCommand, emit
 
 from ..messages import MessageException, send_message
 from ..storage import ClientStorage
+
+
+def decode_json_value(value: Any) -> Any:
+    """Decode JSON extensions needed by Landscape's wire format."""
+    if isinstance(value, list):
+        return [decode_json_value(item) for item in value]
+
+    if isinstance(value, dict):
+        if set(value) == {"$tuple"}:
+            if not isinstance(value["$tuple"], list):
+                raise ValueError("$tuple must contain a JSON array")
+            return tuple(decode_json_value(item) for item in value["$tuple"])
+        return {key: decode_json_value(item) for key, item in value.items()}
+
+    return value
 
 
 def send_prepared_message(args: argparse.Namespace, storage: ClientStorage) -> None:
@@ -19,26 +35,16 @@ def send_prepared_message(args: argparse.Namespace, storage: ClientStorage) -> N
 
     with open(args.message) as message_fp:
         try:
-            message = json.load(message_fp)
+            message = decode_json_value(json.load(message_fp))
         except Exception as e:
             emit.message(f"There was a problem parsing '{args.message}': {e}")
             return
 
+    if "messages" not in message:
+        message = {"messages": [message]}
     message["server-uuid"] = storage["registration_info"]["server_uuid"]
     if "next_seq" not in storage:
         storage["next_seq"] = 2
-    message["messages"] = [
-        {
-            "activities": {
-                "eth0": [(1739918100, 9707, 10186)],
-                "lo": [(1739918100, 1668, 1668)],
-            },
-            "api": "3.3",
-            "timestamp": 1739918156,
-            "type": "network-activity",
-        }
-    ]
-
     message["sequence"] = storage["next_seq"]
     message["next-expected-sequence"] = storage["next_seq"]
     secure_id = storage["registration_info"]["secure_id"]
@@ -74,8 +80,9 @@ class SendMessageCommand(BaseCommand):
         Send an arbitrary message to a Landscape Server instance.
 
         This will only work properly if you've already registered with the
-        instance. You must provide a JSON-formatted file from which to read the
-        message.
+        instance. You must provide a JSON-formatted file containing either one
+        message object or a complete payload with a messages list. Use
+        {"$tuple": [value1, value2]} for fields that require tuples.
         """
     )
 

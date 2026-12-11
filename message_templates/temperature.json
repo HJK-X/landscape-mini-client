@@ -1,0 +1,14 @@
+{
+  "type": "temperature",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "thermal-zone": "thermal_zone0",
+  "temperatures": [
+    {
+      "$tuple": [
+        1739918100,
+        42.5
+      ]
+    }
+  ]
+}

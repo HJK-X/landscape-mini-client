@@ -1,0 +1,23 @@
+{
+  "type": "snap-services",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "services": {
+    "running": [
+      {
+        "name": "daemon",
+        "snap": "example",
+        "desktop-file": "",
+        "daemon": "simple",
+        "daemon-scope": "system",
+        "enabled": true,
+        "active": true,
+        "activators": [
+          {
+            "socket": true
+          }
+        ]
+      }
+    ]
+  }
+}

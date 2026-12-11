@@ -1,0 +1,24 @@
+{
+  "type": "snaps",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "snaps": {
+    "installed": [
+      {
+        "id": "example-snap-id",
+        "name": "hello",
+        "version": "1.0",
+        "revision": "1",
+        "tracking-channel": "latest/stable",
+        "hold": "",
+        "publisher": {
+          "username": "canonical",
+          "validation": "verified"
+        },
+        "confinement": "strict",
+        "summary": "Example snap",
+        "config": "{}"
+      }
+    ]
+  }
+}

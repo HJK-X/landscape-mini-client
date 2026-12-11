@@ -1,0 +1,16 @@
+{
+  "type": "network-activity",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "activities": {
+    "eth0": [
+      {
+        "$tuple": [
+          1739918100,
+          9707,
+          10186
+        ]
+      }
+    ]
+  }
+}

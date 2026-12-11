@@ -1,0 +1,26 @@
+{
+  "type": "add-packages",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "packages": [
+    {
+      "name": "hello",
+      "description": "Example package",
+      "section": "utils",
+      "relations": [
+        {
+          "$tuple": [
+            0,
+            "libc6"
+          ]
+        }
+      ],
+      "summary": "Example package",
+      "installed-size": 100,
+      "size": 50,
+      "version": "1.0-1",
+      "type": 0
+    }
+  ],
+  "request-id": 1
+}

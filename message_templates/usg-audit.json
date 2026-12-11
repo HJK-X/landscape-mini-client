@@ -1,0 +1,8 @@
+{
+  "type": "usg-audit",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "report": "example audit report",
+  "operation-id": 1,
+  "run-id": "example-run"
+}

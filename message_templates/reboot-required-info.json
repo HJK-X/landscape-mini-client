@@ -1,0 +1,9 @@
+{
+  "type": "reboot-required-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "flag": true,
+  "packages": [
+    "linux-image-generic"
+  ]
+}

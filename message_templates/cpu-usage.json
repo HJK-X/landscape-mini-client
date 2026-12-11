@@ -1,0 +1,13 @@
+{
+  "type": "cpu-usage",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "cpu-usages": [
+    {
+      "$tuple": [
+        1739918100,
+        12.5
+      ]
+    }
+  ]
+}

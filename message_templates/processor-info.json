@@ -1,0 +1,13 @@
+{
+  "type": "processor-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "processors": [
+    {
+      "processor-id": 0,
+      "vendor": "GenuineIntel",
+      "model": "Example CPU",
+      "cache-size": 8192
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "test",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "greeting": "hello",
+  "consistency-error": false,
+  "echo": "hello",
+  "sequence": 1
+}

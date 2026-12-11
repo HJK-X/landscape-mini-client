@@ -1,0 +1,21 @@
+{
+  "type": "active-process-info",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "add-processes": [
+    {
+      "pid": 1234,
+      "name": "python3",
+      "state": "S",
+      "sleep-average": 50,
+      "uid": 1000,
+      "gid": 1000,
+      "vm-size": 20480,
+      "start-time": 1739918000,
+      "percent-cpu": 0.5
+    }
+  ],
+  "update-processes": [],
+  "kill-processes": [],
+  "kill-all-processes": false
+}

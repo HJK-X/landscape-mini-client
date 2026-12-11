@@ -1,0 +1,8 @@
+{
+  "type": "cloud-instance-metadata",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "instance-id": "i-0123456789abcdef0",
+  "ami-id": "ami-0123456789abcdef0",
+  "instance-type": "t3.micro"
+}
