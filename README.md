@@ -46,3 +46,8 @@ a template by hand:
 `--count` controls the number of items or data points where the message type
 has a natural cardinality, `--seed` makes the output reproducible. Run
 `generate_message --help` for the list of supported types.
+
+For high-volume load generation the `loadgen` directory contains a Go
+fire-and-forget sender (with a matching counting sink) that reuses these JSON
+templates; see `loadgen/README.md`. Never run it against a production
+Landscape Server.
