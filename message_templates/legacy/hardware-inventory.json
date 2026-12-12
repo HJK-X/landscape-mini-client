@@ -1,0 +1,41 @@
+{
+  "type": "hardware-inventory",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "devices": [
+    {
+      "$tuple": [
+        "create",
+        {
+          "info.udi": "/org/freedesktop/Hal/devices/computer",
+          "info.product": "ThinkPad X1 Carbon Gen 11",
+          "info.vendor": "LENOVO",
+          "system.hardware.vendor": "LENOVO",
+          "system.hardware.version": "21HMCTO1WW"
+        }
+      ]
+    },
+    {
+      "$tuple": [
+        "update",
+        "/org/freedesktop/Hal/devices/pci_8086_a7a0",
+        {
+          "pci.device_class": 6,
+          "pci.product": "Raptor Lake PCI Express Root Port"
+        },
+        {
+          "pci.subproduct_id": 8321
+        },
+        {
+          "pci.legacy_id": 0
+        }
+      ]
+    },
+    {
+      "$tuple": [
+        "delete",
+        "/org/freedesktop/Hal/devices/usb_device_4f2_b74f"
+      ]
+    }
+  ]
+}

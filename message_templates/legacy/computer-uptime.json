@@ -1,0 +1,7 @@
+{
+  "type": "computer-uptime",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "startup-times": [1739800000, 1739915000],
+  "shutdown-times": [1739914000]
+}

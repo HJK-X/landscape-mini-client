@@ -1,0 +1,8 @@
+{
+  "type": "change-ha-service",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "service-name": "keystone",
+  "unit-name": "keystone-9",
+  "state": "online"
+}

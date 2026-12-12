@@ -1,0 +1,9 @@
+{
+  "type": "client-uptime",
+  "api": "3.3",
+  "timestamp": 1739918156,
+  "period": {
+    "$tuple": [1739914556.0, 1739918156.0]
+  },
+  "components": [1, 2, 3]
+}
