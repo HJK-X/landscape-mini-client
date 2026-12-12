@@ -32,6 +32,12 @@ client-to-server message type supported by Landscape's message schemas:
     python -m src.landscape_mini_client send_message \
         --message=./message_templates/network-activity.json
 
+`message_templates/legacy/` contains types removed from current clients but
+accepted by older servers (`computer-uptime`, `client-uptime`,
+`hardware-inventory`, `change-ha-service`), for simulating old clients. Old
+clients used the same wire format: bpickle body, `X-Message-Api: 3.3` header,
+and the `/message-system` endpoint are unchanged since at least 16.03.
+
 Edit the example values and timestamp before sending. Landscape requires tuples
 for some fields, but JSON only has arrays. Use `{"$tuple": [value1, value2]}`
 for those fields, as shown in the templates. Ordinary JSON arrays remain lists.
